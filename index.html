@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LEVEL TECH — games, nostalgia retrô, tecnologia e ofertas em um só lugar.">
+<title>LEVEL TECH — O passado encontra o futuro dos games</title>
+<style>
+:root{
+  --bg:#090b13;--panel:#111625;--panel2:#171f32;--line:#28334b;
+  --text:#f4f6ff;--muted:#a6b0c6;--cyan:#55e6e0;--purple:#a78bfa;
+  --pink:#f472b6;--yellow:#facc15;--radius:18px;--max:1180px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#18233d 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+.container{width:min(var(--max),calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(9,11,19,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(140,160,200,.14)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em;font-size:1.18rem}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#080b14;font-weight:1000;box-shadow:0 0 24px #55e6e044}
+.brand span:last-child{color:var(--cyan)}
+nav{display:flex;gap:22px;color:var(--muted);font-size:.92rem}
+nav a:hover{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.search-mini{width:190px;background:#121a2b;border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--text);outline:none}
+.menu-btn{display:none;background:transparent;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}
+.hero{padding:64px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:32px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{font-size:clamp(2.55rem,6vw,5rem);line-height:.99;letter-spacing:-.055em;margin:18px 0}
+.gradient{background:linear-gradient(90deg,var(--cyan),#b8a2ff 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:590px;color:var(--muted);font-size:1.08rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:1px solid var(--line);font-weight:750;cursor:pointer;transition:.2s}
+.btn-primary{background:linear-gradient(100deg,var(--cyan),#9c91ff);border:0;color:#08101b}
+.btn-secondary{background:#151d2e;color:var(--text)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.hero-art{min-height:350px;position:relative;border:1px solid #35415d;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#1b2a43,#17152f 55%,#301a3d);padding:24px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.hero-art:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#55e6e033;filter:blur(18px);right:-50px;top:-70px;z-index:-1}
+.hero-art:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#a78bfa44;filter:blur(25px);left:-70px;bottom:-90px;z-index:-1}
+.pixel-row{display:flex;gap:8px;align-items:center}
+.pixel{width:14px;height:14px;background:var(--cyan);box-shadow:18px 0 0 #a78bfa,36px 0 0 #f472b6}
+.art-console{font-size:clamp(4rem,10vw,7rem);text-align:center;filter:drop-shadow(0 16px 22px #0008);margin:15px 0}
+.art-caption{display:flex;justify-content:space-between;gap:12px;color:#d8def0;font-size:.85rem}
+.art-caption strong{color:var(--cyan)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stat{border:1px solid var(--line);background:#101727aa;border-radius:14px;padding:13px}
+.stat strong{display:block;font-size:1.15rem}.stat small{color:var(--muted)}
+section{padding:34px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}
+.section-head h2{font-size:clamp(1.5rem,3vw,2.15rem);letter-spacing:-.035em;margin:5px 0}
+.section-head p{margin:0;color:var(--muted);font-size:.93rem}
+.kicker{color:var(--purple);font-size:.74rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(160deg,#151e30,#101522);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.22s}
+.card:hover{transform:translateY(-4px);border-color:#617294}
+.card-visual{height:150px;display:grid;place-items:center;font-size:3.4rem;position:relative;overflow:hidden}
+.visual-retro{background:linear-gradient(135deg,#30204d,#182b49)}
+.visual-deal{background:linear-gradient(135deg,#163d45,#20284c)}
+.visual-tech{background:linear-gradient(135deg,#3a244a,#172b3a)}
+.card-body{padding:17px}
+.tag{display:inline-block;padding:4px 8px;border-radius:999px;background:#26334b;color:var(--cyan);font-size:.7rem;font-weight:800;letter-spacing:.04em}
+.card h3{margin:11px 0 6px;font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.9rem}
+.card-link{display:inline-flex;margin-top:14px;color:var(--cyan);font-weight:750;font-size:.88rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tool{padding:22px;background:linear-gradient(140deg,#141d30,#101522);border:1px solid var(--line);border-radius:var(--radius)}
+.tool h3{margin:0 0 7px}.tool p{color:var(--muted);margin:0 0 15px;font-size:.92rem}
+.tool-icon{font-size:2rem;margin-bottom:12px}
+.search-panel{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.search-panel input,.search-panel select{background:#111a2b;border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:var(--text);outline:none}
+.search-panel input{flex:1;min-width:220px}
+.search-panel select{min-width:150px}
+.result-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.result{background:#121a2a;border:1px solid var(--line);border-radius:13px;padding:14px}
+.result strong{display:block}.result span{font-size:.82rem;color:var(--muted)}
+.result a{display:inline-block;margin-top:9px;color:var(--cyan);font-size:.85rem;font-weight:700}
+.notice{border:1px solid #63512b;background:#2a2415;color:#f6df9b;border-radius:13px;padding:13px 15px;font-size:.86rem;margin-top:14px}
+.cta{background:linear-gradient(110deg,#142b3b,#241d43);border:1px solid #3c5470;border-radius:22px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cta h2{margin:0 0 5px}.cta p{margin:0;color:var(--muted)}
+footer{margin-top:38px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.86rem}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer strong{color:var(--text)}
+.disclaimer{font-size:.78rem;max-width:700px;margin-top:12px}
+.empty{color:var(--muted);padding:15px;border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+@media(max-width:850px){nav{display:none}.menu-btn{display:block}.search-mini{width:150px}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:280px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.container{width:min(100% - 26px,var(--max))}.nav{height:66px}.search-mini{display:none}.hero{padding-top:42px}.stats{grid-template-columns:1fr 1fr}.cards,.tools,.result-list{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.cta{align-items:start;flex-direction:column}.hero-art{min-height:245px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#" aria-label="LEVEL TECH início"><span class="brand-mark">LT</span><span>LEVEL <span>TECH</span></span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#destaques">Destaques</a><a href="#retro">Retrô</a><a href="#emuladores">Emuladores</a><a href="#ofertas">Ofertas</a><a href="#guias">Guias</a>
+    </nav>
+    <div class="nav-actions">
+      <input class="search-mini" id="topSearch" type="search" placeholder="Buscar no portal…" aria-label="Buscar no portal">
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir navegação">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Games • tecnologia • nostalgia</div>
+        <h1>O passado encontra<br>o <span class="gradient">futuro dos games.</span></h1>
+        <p>Do clássico que marcou sua infância aos lançamentos de hoje. Descubra jogos, explore o universo retrô, encontre ferramentas e acompanhe oportunidades para jogar mais.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#destaques">Explorar o portal <span>↗</span></a>
+          <a class="btn btn-secondary" href="#retro">Voltar no tempo</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>Retrô</strong><small>Clássicos e emulação</small></div>
+          <div class="stat"><strong>Atual</strong><small>Games e tecnologia</small></div>
+          <div class="stat"><strong>Ofertas</strong><small>Oportunidades gamer</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Arte abstrata inspirada em videogames retrô e modernos">
+        <div class="pixel-row"><span class="pixel"></span><span style="margin-left:48px;color:#dce7ff;font-size:.75rem;letter-spacing:.16em">INSERT COIN • LEVEL UP</span></div>
+        <div class="art-console" aria-hidden="true">🎮</div>
+        <div class="art-caption"><span>1985 — 2026</span><strong>JOGUE. DESCUBRA. REVIVA.</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="destaques">
+    <div class="container">
+      <div class="section-head"><div><div class="kicker">Comece por aqui</div><h2>Explore o universo gamer</h2><p>Um portal para diferentes gerações de jogadores.</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="card-visual visual-retro">🕹️</div><div class="card-body"><span class="tag">NOSTALGIA</span><h3>Biblioteca retrô</h3><p>Conheça consoles, jogos clássicos, curiosidades e projetos retrô independentes.</p><a class="card-link" href="#retro">Explorar retrô →</a></div></article>
+        <article class="card"><div class="card-visual visual-deal">🏷️</div><div class="card-body"><span class="tag">OPORTUNIDADES</span><h3>Ofertas gamer</h3><p>Uma área preparada para reunir promoções e links de lojas parceiras.</p><a class="card-link" href="#ofertas">Ver ofertas →</a></div></article>
+        <article class="card"><div class="card-visual visual-tech">⚙️</div><div class="card-body"><span class="tag">FERRAMENTAS</span><h3>Emuladores e guias</h3><p>Encontre projetos de emulação, instruções e orientações para começar.</p><a class="card-link" href="#emuladores">Conhecer emuladores →</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="retro">
+    <div class="container">
+      <div class="section-head"><div><div class="kicker">Memórias que não envelhecem</div><h2>Zona retrô</h2><p>Explore gerações que fizeram história nos videogames.</p></div></div>
+      <div class="search-panel">
+        <input id="retroSearch" type="search" placeholder="Buscar console ou geração…" aria-label="Buscar console retrô">
+        <select id="retroFilter" aria-label="Filtrar por geração"><option value="todos">Todas as gerações</option><option value="8-bit">8-bit</option><option value="16-bit">16-bit</option><option value="32/64-bit">32/64-bit</option><option value="portatil">Portáteis</option></select>
+      </div>
+      <div class="result-list" id="retroResults"></div>
+    </div>
+  </section>
+
+  <section id="emuladores">
+    <div class="container">
+      <div class="section-head"><div><div class="kicker">Jogue com responsabilidade</div><h2>Emuladores e projetos</h2><p>Links para os sites oficiais dos projetos de emulação.</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="card-visual visual-tech">🧩</div><div class="card-body"><span class="tag">MULTIPLATAFORMA</span><h3>RetroArch</h3><p>Frontend para diferentes núcleos de emulação e plataformas.</p><a class="card-link" href="https://www.retroarch.com/" target="_blank" rel="noopener">Site oficial ↗</a></div></article>
+        <article class="card"><div class="card-visual visual-retro">💿</div><div class="card-body"><span class="tag">PLAYSTATION 2</span><h3>PCSX2</h3><p>Emulador de PlayStation 2 para computadores compatíveis.</p><a class="card-link" href="https://pcsx2.net/" target="_blank" rel="noopener">Site oficial ↗</a></div></article>
+        <article class="card"><div class="card-visual visual-deal">🐬</div><div class="card-body"><span class="tag">GAMECUBE / WII</span><h3>Dolphin</h3><p>Projeto de emulação para Nintendo GameCube e Wii.</p><a class="card-link" href="https://dolphin-emu.org/" target="_blank" rel="noopener">Site oficial ↗</a></div></article>
+        <article class="card"><div class="card-visual visual-retro">🎒</div><div class="card-body"><span class="tag">PLAYSTATION PORTÁTIL</span><h3>PPSSPP</h3><p>Emulador de PSP disponível em diferentes plataformas.</p><a class="card-link" href="https://www.ppsspp.org/" target="_blank" rel="noopener">Site oficial ↗</a></div></article>
+      </div>
+      <div class="notice">A LEVEL TECH não hospeda nem distribui cópias não autorizadas de jogos, BIOS ou firmware. Use arquivos próprios ou conteúdos cuja distribuição seja expressamente autorizada pelos titulares.</div>
+    </div>
+  </section>
+
+  <section id="ofertas">
+    <div class="container">
+      <div class="section-head"><div><div class="kicker">Economize para jogar mais</div><h2>Central de ofertas</h2><p>Área demonstrativa, preparada para receber fontes de preços e promoções.</p></div></div>
+      <div class="tools">
+        <div class="tool"><div class="tool-icon">🖥️</div><h3>Promoções de jogos para PC</h3><p>Podemos conectar fontes de dados de preços e descontos compatíveis, com atualização automática.</p><a class="btn btn-secondary" href="https://www.cheapshark.com/" target="_blank" rel="noopener">Conhecer CheapShark ↗</a></div>
+        <div class="tool"><div class="tool-icon">🎁</div><h3>Jogos gratuitos</h3><p>Podemos integrar catálogos de jogos e campanhas gratuitas que permitam consulta automatizada.</p><a class="btn btn-secondary" href="https://www.gamerpower.com/" target="_blank" rel="noopener">Conhecer GamerPower ↗</a></div>
+      </div>
+      <div class="notice">Os blocos acima são informativos. Nenhuma oferta ou preço está sendo anunciado como ativo nesta versão. A integração automática será configurada na próxima etapa, após validar limites, atribuição e regras de cada API.</div>
+    </div>
+  </section>
+
+  <section id="guias">
+    <div class="container">
+      <div class="section-head"><div><div class="kicker">Ajuda para jogar melhor</div><h2>Guias e conteúdos</h2><p>Uma base inicial para tutoriais, explicações e recomendações.</p></div></div>
+      <div class="cards">
+        <article class="card"><div class="card-visual visual-deal">🛠️</div><div class="card-body"><span class="tag">GUIA</span><h3>Primeiros passos com emulação</h3><p>Entenda o que é um emulador, o que são núcleos e como escolher um projeto confiável.</p><a class="card-link" href="#emuladores">Ver projetos →</a></div></article>
+        <article class="card"><div class="card-visual visual-retro">📼</div><div class="card-body"><span class="tag">HISTÓRIA</span><h3>As gerações dos videogames</h3><p>Uma jornada pelos consoles e pelas mudanças que marcaram cada época.</p><a class="card-link" href="#retro">Explorar gerações →</a></div></article>
+        <article class="card"><div class="card-visual visual-tech">🧠</div><div class="card-body"><span class="tag">TECNOLOGIA</span><h3>Como funciona a emulação?</h3><p>Conheça os conceitos por trás de reproduzir sistemas antigos em equipamentos atuais.</p><a class="card-link" href="#emuladores">Conhecer ferramentas →</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta"><div><div class="kicker">LEVEL TECH</div><h2>Uma vida inteira de videogames.</h2><p>Do primeiro controle aos mundos que ainda vamos descobrir.</p></div><a class="btn btn-primary" href="#destaques">Explorar agora ↗</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <div><strong>LEVEL TECH</strong><div>Games • Hardware • Nostalgia</div><div class="disclaimer">Projeto independente. Marcas e nomes de jogos pertencem aos respectivos titulares. Links externos levam aos sites oficiais dos projetos indicados.</div></div>
+    <div>© <span id="year"></span> LEVEL TECH. Projeto em desenvolvimento.</div>
+  </div>
+</footer>
+<script>
+const consoles = [
+ {name:"Nintendo Entertainment System (NES)",era:"8-bit",year:"1983",detail:"Uma das plataformas que ajudaram a consolidar os videogames domésticos."},
+ {name:"Master System",era:"8-bit",year:"1985",detail:"Console da SEGA lembrado por sua presença marcante no Brasil."},
+ {name:"Super Nintendo (SNES)",era:"16-bit",year:"1990",detail:"Uma geração conhecida por aventuras, RPGs e jogos de plataforma."},
+ {name:"Mega Drive / Genesis",era:"16-bit",year:"1988",detail:"O console 16-bit da SEGA e um símbolo da rivalidade dos anos 90."},
+ {name:"PlayStation",era:"32/64-bit",year:"1994",detail:"A estreia da Sony no mercado de consoles domésticos."},
+ {name:"Nintendo 64",era:"32/64-bit",year:"1996",detail:"Uma geração importante para a popularização dos jogos 3D."},
+ {name:"Game Boy / Game Boy Color",era:"portatil",year:"1989 / 1998",detail:"Portáteis que acompanharam jogadores por toda parte."},
+ {name:"Game Boy Advance",era:"portatil",year:"2001",detail:"Uma evolução portátil com uma grande biblioteca de jogos."},
+ {name:"PlayStation 2",era:"32/64-bit",year:"2000",detail:"Um dos consoles mais populares e influentes de sua geração."}
+];
+const retroResults=document.getElementById("retroResults");
+function renderRetro(){
+ const q=document.getElementById("retroSearch").value.toLowerCase().trim();
+ const f=document.getElementById("retroFilter").value;
+ const list=consoles.filter(c=>(f==="todos"||c.era===f)&&(c.name.toLowerCase().includes(q)||c.detail.toLowerCase().includes(q)));
+ retroResults.innerHTML=list.length?list.map(c=>`<article class="result"><strong>${c.name}</strong><span>${c.era==="portatil"?"Portátil":c.era} • ${c.year}</span><p>${c.detail}</p></article>`).join(""):'<div class="empty">Nenhum console encontrado. Tente outro termo ou filtro.</div>';
+}
+document.getElementById("retroSearch").addEventListener("input",renderRetro);
+document.getElementById("retroFilter").addEventListener("change",renderRetro);
+document.getElementById("topSearch").addEventListener("keydown",e=>{if(e.key==="Enter"){const q=e.target.value.toLowerCase();const target=[...document.querySelectorAll("main h2, main h3")].find(el=>el.textContent.toLowerCase().includes(q));if(target)target.scrollIntoView({behavior:"smooth",block:"center"});else{document.getElementById("retroSearch").value=e.target.value;renderRetro();document.getElementById("retro").scrollIntoView({behavior:"smooth"});}}});
+document.getElementById("menuBtn").addEventListener("click",()=>{const nav=document.querySelector("nav");const visible=nav.style.display==="flex";nav.style.display=visible?"none":"flex";nav.style.flexDirection="column";nav.style.position="absolute";nav.style.top="66px";nav.style.left="0";nav.style.right="0";nav.style.padding="18px";nav.style.background="#0d1220";nav.style.borderBottom="1px solid #28334b";});
+document.getElementById("year").textContent=new Date().getFullYear();
+renderRetro();
+</script>
+</body>
+</html>
